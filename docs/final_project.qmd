@@ -36,3 +36,5 @@ You should produce a quarto markdown document that meets the following:
 - [ ] (5%) No code or code-related warnings or messages appear in your final product.
 - [ ] (5%) I can render your document without needing to modify your code.
 - [ ] (5%) Your README file includes a nicely formatted link to your final rendered document (that is, the html or the pdf file generated).
+
+An example of a report is [here](../final_report.pdf).
