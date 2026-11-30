@@ -6,9 +6,7 @@ format:
     toc: true
   pdf:
     documentclass: article
-    geometry:
-      - top=25mm
-      - left=25mm
+    geometry: margin=1in
 ---
 
 # The big picture
@@ -28,7 +26,7 @@ You should produce a quarto markdown document that meets the following:
     - [ ] A clear and concise title
     - [ ] A subtitle
     - [ ] Your full name
-- [ ] (50%) Have the following section headers: Introduction^[Your introduction should give your reader background information.], Objective(s)^[Your objective should state the question you seek to answer. You wrote something related to it in your README during Assignment 1.], Data sources^[Where do your data come from? How many data sets do you have? What are the types of variables included in your data?], Data processing^[How did you go from raw data to meeting your objectives? What filters or data transformations did your perform?], Main findings^[The answer to your questions], and References^[If you cite work, I suggest that you leverage quarto's [automatic referencing](https://quarto.org/docs/authoring/citations.html)]. Each section should have a brief description. One paragraph should be enough, but feel free to write as much as you need to. I (and guture you) should be able to reverse engineer your code from the explanations you provide.
+- [ ] (50%) Have the following section headers: Introduction^[Your introduction should give your reader background information.], Objective(s)^[Your objective should state the question you seek to answer. You wrote something related to it in your README during Assignment 1.], Data sources^[Where do your data come from? How many data sets do you have? What are the types of variables included in your data?], Data processing^[How did you go from raw data to meeting your objectives? What filters or data transformations did your perform?], Main findings^[The answer to your questions], and References^[If you cite work, I suggest that you leverage quarto's [automatic referencing](https://quarto.org/docs/authoring/citations.html)]. Each section should have a brief description. One paragraph should be enough, but feel free to write as much as you need to. I (and future you) should be able to reverse engineer your code from the explanations you provide.
 - [ ] (10%) You include at least two figures^[Read more about figures [here](https://quarto.org/docs/authoring/figures.html).]:
     - [ ] One of those **must** be the map from Assignment 3. The other one may be one from Assignment 2, or a new figure that you generate directly in the document.
     - [ ] All figures should include a concise figure caption consisting of a figure title and an explanation of the figure^[If you are producing a PDF, you may want to read about [figure position](https://quarto.org/docs/authoring/figures.html#figure-position) in quarto markdown's documentation.].
@@ -37,4 +35,4 @@ You should produce a quarto markdown document that meets the following:
 - [ ] (5%) I can render your document without needing to modify your code.
 - [ ] (5%) Your README file includes a nicely formatted link to your final rendered document (that is, the html or the pdf file generated).
 
-An example of a report is [here](../final_report.pdf).
+You will submit your git repo URL on canvas. The finalized git repo should have everything from assignments 1-4, plus a `final_report.qmd` and a `final_report.html/pdf` file. An example of a report is [here](../final_report.pdf), and the code to produce it is [here](../final_report.qmd).

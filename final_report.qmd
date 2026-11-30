@@ -49,41 +49,45 @@ site_summary <- data_lionfish |>
   )
 ```
 
-## Introduction
+# Introduction
 
-The Indo-Pacific lionfish (*Pterois volitans*) is one of the most damaging marine invasive species in the Western Atlantic and Caribbean [@villasenor2014lionfish]. Since their introduction---likely through the aquarium trade---lionfish have spread rapidly across coral reef ecosystems in the Caribbean, Gulf of Mexico, and along the southeastern coast of the United States. Their voracious appetite, rapid reproduction, and lack of natural predators in Atlantic waters make them a significant threat to native reef fish communities and ecosystem health.
+The Indo-Pacific lionfish (*Pterois volitans*) is one of the most damaging marine invasive species in the Western Atlantic and Caribbean [@villasenor2014lionfish]. Since their introduction, lionfish have spread rapidly across coral reef ecosystems in the Caribbean, Gulf of Mexico, and along the southeastern coast of the United States.
 
-Understanding the size structure and body condition of invasive lionfish populations is essential for assessing their ecological impact and informing management strategies such as culling programs. Larger lionfish consume more prey and have greater reproductive output, so characterizing how body weight relates to length, depth, and location can reveal important ecological patterns. This report explores a dataset of `r n_fish` lionfish collected from `r n_sites` dive sites near Puerto Aventuras, Mexico to describe spatial and size-related patterns in body weight.
+Understanding the size structure and body condition of invasive lionfish populations is essential for assessing their ecological impact and informing management strategies such as culling programs. Larger lionfish consume more prey and have greater reproductive output, so characterizing how body weight relates to length, depth, and location can reveal important ecological patterns. This report explores a dataset of `r n_fish`^[This number is using in-line code] lionfish collected from `r n_sites`^[This number is using in-line code] dive sites near Puerto Aventuras, Mexico to describe spatial and size-related patterns in body weight.
 
-## Objective(s)
+# Objective(s)
 
-The objective of this report is to describe how lionfish body weight varies as a function of total length, dive site, and collection depth. Specifically, this report asks:
+The objective of this report is to explore how lionfish body weight varies as a function of total length, dive site, and collection depth. Specifically, this report asks:
 
-1. What is the relationship between lionfish total length and total weight?
+1. How does total weight vary with total length?
 2. Does the weight distribution of lionfish differ among dive sites?
 3. Is there a relationship between collection depth and lionfish size?
 
-This report focuses on data visualization and description rather than formal statistical testing, consistent with the data management and visualization focus of this course.
+These questions are answered via exploratory data visualization.
 
-## Data sources
+# Data sources
 
 The data used in this report come from the `data_lionfish` dataset included in the `EVR628tools` R package. The dataset contains `r n_fish` individual lionfish (*Pterois volitans*) collected from `r n_sites` dive sites near Puerto Aventuras, Quintana Roo, Mexico. The data were originally published as part of research on lionfish diet and ontogenetic changes [@villasenor2014lionfish].
 
 The dataset includes `r ncol(data_lionfish)` variables: a unique fish identifier (`id`), the dive site name (`site`), geographic coordinates (`lat`, `lon`), total body length in millimeters (`total_length_mm`), total body weight in grams (`total_weight_gr`), a categorical size class (`size_class`: small, medium, or large), collection depth in meters (`depth_m`), and water temperature in degrees Celsius (`temperature_C`). Total lengths range from `r length_range[1]` to `r length_range[2]` mm, weights range from `r weight_range[1]` to `r weight_range[2]` g, and collection depths range from `r depth_range[1]` to `r depth_range[2]` m.
 
-## Data processing
+# Data processing
 
-The `data_lionfish` dataset was loaded directly from the `EVR628tools` package and required minimal processing. For the site map, unique site coordinates were extracted and converted to a simple features (`sf`) object using the WGS84 coordinate reference system (EPSG:4326). A coastline layer for Mexico and surrounding areas was obtained from the `rnaturalearth` package to provide geographic context. Site-level summary statistics---including mean weight, mean length, and sample size---were calculated by grouping observations by site. For the boxplot visualization, sites were reordered by their median weight using `forcats::fct_reorder()`. No observations were removed or filtered from the original dataset.
+The `data_lionfish` dataset was loaded directly from the `EVR628tools` package and required minimal processing (**Note, in your case you won't have had the luxury of using clean data, so this is where you add more info describing your pipeline**). For the site map, unique site coordinates were extracted and converted to a simple features (`sf`) object using the WGS84 coordinate reference system (EPSG:4326). A coastline layer for Mexico and surrounding areas was obtained from the `rnaturalearth` package to provide geographic context. Site-level summary statistics (mean weight, mean length, and sample size) were calculated by grouping observations by site^[So, this is a `group_by` and `summarize` combo]. For the boxplot visualization, sites were reordered by their median weight using `forcats::fct_reorder()`. No observations were removed or filtered from the original dataset.
 
-## Main findings
+# Main Findings
 
 Lionfish were sampled from `r n_sites` dive sites distributed along the coast near Puerto Aventuras, Mexico (@fig-map). The most heavily sampled site was `r most_sampled_site$site` with `r most_sampled_site$n` individuals, while several sites contributed fewer than five specimens.
 
+The relationship between total length and total weight follows a characteristic nonlinear pattern typical of fish growth (@fig-weight-length). Smaller lionfish (under approximately 100 mm) weigh very little, while weight increases sharply for individuals exceeding 200 mm in length. Points colored by collection depth suggest that deeper sites tended to yield larger individuals, though substantial overlap exists across depth categories.
+
+When examined by site, lionfish weight varied considerably across locations (@fig-weight-site). Sites are ordered by their median weight, revealing that Tzimin-Ha, Santos, and Canones tended to harbor heavier fish, while Islas and Pared had the lightest individuals. The jittered points, colored by size class, illustrate that most well-sampled sites contain a mix of small, medium, and large individuals.
+
 ```{r}
 #| label: fig-map
-#| fig-cap: "Map of lionfish collection sites near Puerto Aventuras, Quintana Roo, Mexico. Point size is proportional to the number of lionfish sampled at each site. Coastline data obtained from Natural Earth."
-#| fig-width: 9
-#| fig-height: 6
+#| fig-cap: "Map of lionfish collection sites near Puerto Aventuras, Quintana Roo, Mexico. Point size is proportional to the number of lionfish sampled at each site."
+#| fig-width: 5
+#| fig-height: 3
 #| fig-pos: "H"
 
 sf_use_s2(FALSE)
@@ -95,12 +99,12 @@ site_sf <- site_summary |>
   st_as_sf(coords = c("lon", "lat"), crs = 4326)
 
 ggplot() +
-  geom_sf(data = coast, fill = "antiquewhite", color = "gray40") +
-  geom_sf(data = site_sf, aes(size = n), color = palette_UM(1), alpha = 0.7) +
+  geom_sf(data = coast, fill = "gray", color = "black") +
+  geom_sf(data = site_sf, aes(size = n), color = "steelblue", alpha = 0.7) +
   geom_text_repel(
     data = site_summary,
     aes(x = lon, y = lat, label = site),
-    size = 3, fontface = "italic",
+    size = 3,
     nudge_x = 0.02,
     max.overlaps = 20
   ) +
@@ -113,13 +117,13 @@ ggplot() +
   labs(x = "Longitude", y = "Latitude")
 ```
 
-The relationship between total length and total weight follows a characteristic nonlinear pattern typical of fish growth (@fig-weight-length). Smaller lionfish (under approximately 100 mm) weigh very little, while weight increases sharply for individuals exceeding 200 mm in length. Points colored by collection depth suggest that deeper sites tended to yield larger individuals, though substantial overlap exists across depth categories.
+
 
 ```{r}
 #| label: fig-weight-length
-#| fig-cap: "Relationship between total length (mm) and total weight (g) for 109 lionfish collected near Puerto Aventuras, Mexico. Points are colored by collection depth (m)."
-#| fig-width: 6
-#| fig-height: 4
+#| fig-cap: "Relationship between total length (mm) and total weight (g) for 109 lionfish collected near Puerto Aventuras, Mexico. The x-axis shows total length and the y-axis total weight. Each point corresponds to one fish. Points are colored by collection depth (m)."
+#| fig-width: 5
+#| fig-height: 3
 #| fig-pos: "H"
 
 ggplot(data_lionfish, aes(x = total_length_mm, y = total_weight_gr, color = depth_m)) +
@@ -132,11 +136,9 @@ ggplot(data_lionfish, aes(x = total_length_mm, y = total_weight_gr, color = dept
   )
 ```
 
-When examined by site, lionfish weight varied considerably across locations (@fig-weight-site). Sites are ordered by their median weight, revealing that Tzimin-Ha, Santos, and Canones tended to harbor heavier fish, while Islas and Pared had the lightest individuals. The jittered points, colored by size class, illustrate that most well-sampled sites contain a mix of small, medium, and large individuals.
-
 ```{r}
 #| label: fig-weight-site
-#| fig-cap: "Distribution of lionfish total weight (g) across dive sites near Puerto Aventuras, Mexico. Sites are ordered by median weight. Points show individual observations colored by size class."
+#| fig-cap: "Distribution of lionfish total weight (g) across dive sites near Puerto Aventuras, Mexico. The x-axis shows site and the y-axis shows weight. Sites are ordered by median weight, in ascending order. Points show individual observations colored by size class."
 #| fig-width: 6
 #| fig-height: 4
 #| fig-pos: "H"
