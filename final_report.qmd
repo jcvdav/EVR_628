@@ -1,0 +1,158 @@
+---
+title: "Lionfish Size and Weight Patterns Across Dive Sites in Puerto Aventuras, Mexico"
+subtitle: "EVR 628 — Introduction to Environmental Data Science"
+author: "Juan Carlos Villaseñor-Derbez"
+format:
+  pdf:
+    documentclass: article
+    geometry: margin=1in
+echo: false
+warning: false
+message: false
+bibliography: references.bib
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(EVR628tools)
+library(sf)
+library(rnaturalearth)
+library(ggspatial)
+library(ggrepel)
+
+# Load data
+data("data_lionfish")
+
+# Summary stats for inline code
+n_fish <- nrow(data_lionfish)
+n_sites <- n_distinct(data_lionfish$site)
+depth_range <- range(data_lionfish$depth_m)
+length_range <- range(data_lionfish$total_length_mm)
+weight_range <- range(data_lionfish$total_weight_gr)
+
+most_sampled_site <- data_lionfish |>
+  count(site, sort = TRUE) |>
+  slice(1)
+
+# Site-level summaries
+site_summary <- data_lionfish |>
+  group_by(site, lat, lon) |>
+  summarize(
+    n = n(),
+    mean_weight = mean(total_weight_gr),
+    mean_length = mean(total_length_mm),
+    mean_depth = mean(depth_m),
+    .groups = "drop"
+  )
+```
+
+## Introduction
+
+The Indo-Pacific lionfish (*Pterois volitans*) is one of the most damaging marine invasive species in the Western Atlantic and Caribbean [@villasenor2014lionfish]. Since their introduction---likely through the aquarium trade---lionfish have spread rapidly across coral reef ecosystems in the Caribbean, Gulf of Mexico, and along the southeastern coast of the United States. Their voracious appetite, rapid reproduction, and lack of natural predators in Atlantic waters make them a significant threat to native reef fish communities and ecosystem health.
+
+Understanding the size structure and body condition of invasive lionfish populations is essential for assessing their ecological impact and informing management strategies such as culling programs. Larger lionfish consume more prey and have greater reproductive output, so characterizing how body weight relates to length, depth, and location can reveal important ecological patterns. This report explores a dataset of `r n_fish` lionfish collected from `r n_sites` dive sites near Puerto Aventuras, Mexico to describe spatial and size-related patterns in body weight.
+
+## Objective(s)
+
+The objective of this report is to describe how lionfish body weight varies as a function of total length, dive site, and collection depth. Specifically, this report asks:
+
+1. What is the relationship between lionfish total length and total weight?
+2. Does the weight distribution of lionfish differ among dive sites?
+3. Is there a relationship between collection depth and lionfish size?
+
+This report focuses on data visualization and description rather than formal statistical testing, consistent with the data management and visualization focus of this course.
+
+## Data sources
+
+The data used in this report come from the `data_lionfish` dataset included in the `EVR628tools` R package. The dataset contains `r n_fish` individual lionfish (*Pterois volitans*) collected from `r n_sites` dive sites near Puerto Aventuras, Quintana Roo, Mexico. The data were originally published as part of research on lionfish diet and ontogenetic changes [@villasenor2014lionfish].
+
+The dataset includes `r ncol(data_lionfish)` variables: a unique fish identifier (`id`), the dive site name (`site`), geographic coordinates (`lat`, `lon`), total body length in millimeters (`total_length_mm`), total body weight in grams (`total_weight_gr`), a categorical size class (`size_class`: small, medium, or large), collection depth in meters (`depth_m`), and water temperature in degrees Celsius (`temperature_C`). Total lengths range from `r length_range[1]` to `r length_range[2]` mm, weights range from `r weight_range[1]` to `r weight_range[2]` g, and collection depths range from `r depth_range[1]` to `r depth_range[2]` m.
+
+## Data processing
+
+The `data_lionfish` dataset was loaded directly from the `EVR628tools` package and required minimal processing. For the site map, unique site coordinates were extracted and converted to a simple features (`sf`) object using the WGS84 coordinate reference system (EPSG:4326). A coastline layer for Mexico and surrounding areas was obtained from the `rnaturalearth` package to provide geographic context. Site-level summary statistics---including mean weight, mean length, and sample size---were calculated by grouping observations by site. For the boxplot visualization, sites were reordered by their median weight using `forcats::fct_reorder()`. No observations were removed or filtered from the original dataset.
+
+## Main findings
+
+Lionfish were sampled from `r n_sites` dive sites distributed along the coast near Puerto Aventuras, Mexico (@fig-map). The most heavily sampled site was `r most_sampled_site$site` with `r most_sampled_site$n` individuals, while several sites contributed fewer than five specimens.
+
+```{r}
+#| label: fig-map
+#| fig-cap: "Map of lionfish collection sites near Puerto Aventuras, Quintana Roo, Mexico. Point size is proportional to the number of lionfish sampled at each site. Coastline data obtained from Natural Earth."
+#| fig-width: 9
+#| fig-height: 6
+#| fig-pos: "H"
+
+sf_use_s2(FALSE)
+coast <- ne_countries(scale = "large", returnclass = "sf") |>
+  st_crop(xmin = -87.45, xmax = -87.05, ymin = 20.35, ymax = 20.55)
+sf_use_s2(TRUE)
+
+site_sf <- site_summary |>
+  st_as_sf(coords = c("lon", "lat"), crs = 4326)
+
+ggplot() +
+  geom_sf(data = coast, fill = "antiquewhite", color = "gray40") +
+  geom_sf(data = site_sf, aes(size = n), color = palette_UM(1), alpha = 0.7) +
+  geom_text_repel(
+    data = site_summary,
+    aes(x = lon, y = lat, label = site),
+    size = 3, fontface = "italic",
+    nudge_x = 0.02,
+    max.overlaps = 20
+  ) +
+  scale_size_continuous(name = "Sample size", range = c(2, 8)) +
+  annotation_north_arrow(location = "tl", style = north_arrow_fancy_orienteering()) +
+  annotation_scale(location = "bl") +
+  theme_bw() +
+  scale_x_continuous(expand = c(0, 0)) +
+  scale_y_continuous(expand = c(0, 0)) +
+  labs(x = "Longitude", y = "Latitude")
+```
+
+The relationship between total length and total weight follows a characteristic nonlinear pattern typical of fish growth (@fig-weight-length). Smaller lionfish (under approximately 100 mm) weigh very little, while weight increases sharply for individuals exceeding 200 mm in length. Points colored by collection depth suggest that deeper sites tended to yield larger individuals, though substantial overlap exists across depth categories.
+
+```{r}
+#| label: fig-weight-length
+#| fig-cap: "Relationship between total length (mm) and total weight (g) for 109 lionfish collected near Puerto Aventuras, Mexico. Points are colored by collection depth (m)."
+#| fig-width: 6
+#| fig-height: 4
+#| fig-pos: "H"
+
+ggplot(data_lionfish, aes(x = total_length_mm, y = total_weight_gr, color = depth_m)) +
+  geom_point(size = 2, alpha = 0.8) +
+  scale_color_viridis_c(name = "Depth (m)", option = "viridis") +
+  theme_bw() +
+  labs(
+    x = "Total length (mm)",
+    y = "Total weight (g)"
+  )
+```
+
+When examined by site, lionfish weight varied considerably across locations (@fig-weight-site). Sites are ordered by their median weight, revealing that Tzimin-Ha, Santos, and Canones tended to harbor heavier fish, while Islas and Pared had the lightest individuals. The jittered points, colored by size class, illustrate that most well-sampled sites contain a mix of small, medium, and large individuals.
+
+```{r}
+#| label: fig-weight-site
+#| fig-cap: "Distribution of lionfish total weight (g) across dive sites near Puerto Aventuras, Mexico. Sites are ordered by median weight. Points show individual observations colored by size class."
+#| fig-width: 6
+#| fig-height: 4
+#| fig-pos: "H"
+
+data_lionfish |>
+  mutate(site = fct_reorder(site, total_weight_gr, .fun = median)) |>
+  ggplot(aes(x = site, y = total_weight_gr)) +
+  geom_boxplot(outlier.shape = NA, fill = "gray90") +
+  geom_jitter(aes(color = size_class), width = 0.2, alpha = 0.7, size = 2) +
+  scale_color_manual(name = "Size class", values = palette_UM(3)) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(
+    x = "Dive site",
+    y = "Total weight (g)"
+  )
+```
+
+## References
