@@ -6,31 +6,33 @@ format:
     toc: true
   pdf:
     documentclass: article
+    geometry:
+      - top=25mm
+      - left=25mm
 ---
 
 # The big picture
 
-Remember that the final goal is to have a GitHub repository where you can showcase your work. In assignment 1 you created the repository. Assignment two required you to develop one R script to clean some data in that same repository. For your third assignment, you visualized the data cleaned in assignment two. Your fourth and final assignment had you produce a map of your "study site", broadly defined. **This is now your final project, where you will combine everything you have produced into a communication product (presentation or a report).** This final product is worth **10%** of your final grade and is **due on Dec 3 at 11:59 pm.**
+Remember that the final goal is to have a GitHub repository where you can showcase your work. Assignments 1-4 had you clean and visualize data, produce maps, and add full documentation to the repository. **This is now your final project, where you will combine everything you have produced into a final report.** This final product is worth **10%** of your final grade and is **due on TUESDAY Dec 8 at 10:30 am.** (same time as the comp).
 
 # Your final project
 
-**Task:** Use quarto markdown to produce a document (presentation or report) highlighting your results. Then, make sure your GitHub repository is organized, clean, and ready to be shared.
+**Task:** Use quarto markdown to produce a document (html or pdf) highlighting your results.
+
+This is a test of how much you learned in class. This includes knowing which pieces of code to use, but also knowing how to use the documentation to fill gaps in your memory or to learn how to do something new. I don't have strict length requirements, but the amount of detail + contents should land you at around 3 pages.
 
 You should produce a quarto markdown document that meets the following:
 
-- [ ] (10%) Is called `final_report.qmd` or `final_presentation.qmd` and is saved to your root directory. Presentations must use the revealjs output. Documents may be html or pdf.
+- [ ] (10%) Is called `final_report.qmd` and is saved to your root directory.
 - [ ] (10%) The `YAML` header includes:
     - [ ] A clear and concise title
     - [ ] A subtitle
     - [ ] Your full name
-- [ ] (50%) Have the following section headers / slides: Introduction^[Your introduction should give your reader background information.], Objective(s)^[Your objective should state the question you seek to answer. You wrote something related to it in your README during Assignment 1.], Data sources^[Where do your data come from? How many data sets do you have? What are the types of variables included in your data?], Data processing^[How did you go from raw data to meeting your objectives? What filters or data modifications did your perform?], Main findings^[The answer to your questions], and References^[If you cite work, I suggest that you leverage quarto's [automatic referencing](https://quarto.org/docs/authoring/citations.html)]. Each section should have a brief description. One paragraph may be enough, but feel free to write as much as you need to.
-- [ ] (10%) You include at least two figures^[Read more about figure sizing [here](https://quarto.org/docs/authoring/figures.html#figure-sizing).]:
-    - [ ] One of those **must** be the map from Assignment 4. The other one may be one from Assignment 3, or a figure that you generate directly in the document.
-    - [ ] All figures should include a figure caption.^[If you are producing a PDF, you may want to read about [figure position](https://quarto.org/docs/authoring/figures.html#figure-position) in quarto markdown's documentation.]
+- [ ] (50%) Have the following section headers: Introduction^[Your introduction should give your reader background information.], Objective(s)^[Your objective should state the question you seek to answer. You wrote something related to it in your README during Assignment 1.], Data sources^[Where do your data come from? How many data sets do you have? What are the types of variables included in your data?], Data processing^[How did you go from raw data to meeting your objectives? What filters or data transformations did your perform?], Main findings^[The answer to your questions], and References^[If you cite work, I suggest that you leverage quarto's [automatic referencing](https://quarto.org/docs/authoring/citations.html)]. Each section should have a brief description. One paragraph should be enough, but feel free to write as much as you need to. I (and guture you) should be able to reverse engineer your code from the explanations you provide.
+- [ ] (10%) You include at least two figures^[Read more about figures [here](https://quarto.org/docs/authoring/figures.html).]:
+    - [ ] One of those **must** be the map from Assignment 3. The other one may be one from Assignment 2, or a new figure that you generate directly in the document.
+    - [ ] All figures should include a concise figure caption consisting of a figure title and an explanation of the figure^[If you are producing a PDF, you may want to read about [figure position](https://quarto.org/docs/authoring/figures.html#figure-position) in quarto markdown's documentation.].
 - [ ] (5%) You must use [inline code](https://quarto.org/docs/computations/inline-code.html) at least once to present information from your data.
 - [ ] (5%) No code or code-related warnings or messages appear in your final product.
 - [ ] (5%) I can render your document without needing to modify your code.
-
-
-
-**Finally**, for 5%, your README file includes a link to your final rendered document (that is, the html or the pdf file generated).
+- [ ] (5%) Your README file includes a nicely formatted link to your final rendered document (that is, the html or the pdf file generated).

@@ -274,11 +274,11 @@ Classes end after lecture on Tuesday Dec 1
 
 [**Final Exams week Dec 3 - Dec 9**](https://registrar.miami.edu/_assets/pdf/academic-calendar-fall-2026.pdf)
 
-Final exam scheduled for Tuesday December 8th from 8:00-10:30 @ SLAB 120
+There is no final exam for this class. The "comp" is scheduled for Tuesday December 8th from 8:00-10:30 @ SLAB 120
 
 ---
 
-**FINAL PROJECT:** [_Communicating your work_](docs/final_project.html), due TBD
+**FINAL PROJECT:** [_Communicating your work_](docs/final_project.html), due Dec 8 at 10:30 am
 
 ---
 
