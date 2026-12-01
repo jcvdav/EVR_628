@@ -55,7 +55,7 @@ tibble(skill = c("Coding", "Stats", "Domain"),
 
 - R & RStudio: Projects, packages, and the R environment
 - Version Control: Git & GitHub for reproducible workflows
-- Coding Principles: Objects, classes, pipes (`|>`), and data structures
+- Coding Principles: Objects, classes, pipes (`|>` or ` %>%`)
 
 :::
 
@@ -89,7 +89,6 @@ tibble(skill = c("Coding", "Stats", "Domain"),
 
 - `{ggplot2}`: Grammar of graphics, geoms, aesthetics
 - Advanced: Facets, layering, themes, color schemes
-- Visualization principles and best practices
 
 :::
 
@@ -216,10 +215,12 @@ Mastery comes through practice. Keep using these tools in your research, interns
 
 **Community**
 
-- [IDSC](https://idsc.miami.edu/)
-- [EcoDataScience](https://github.com/rfordatascience/tidytuesday) at UCSB... you should start your own
+- [Luunch bytes](https://rosenstiel-lunch-bytes.github.io/rosenstiel-lunch-bytes/)
+- [IDSC](https://idsc.miami.edu/) software carpentry events
 - [TidyTuesday](https://github.com/rfordatascience/tidytuesday)
-- [`posit::conf(2026)`^[formerly `rstudio::conf(yyyy)`]](https://posit.co/conference/)
+- [`posit::conf(2027)`^[formerly `rstudio::conf(yyyy)`]](https://posit.co/conference/)
+- Each other
+- Me
 
 :::
 
@@ -232,7 +233,10 @@ Mastery comes through practice. Keep using these tools in your research, interns
 **Other resources**
 
 - [Advanced R](https://adv-r.hadley.nz/), by Hadley
+- [Tidy modeling](https://www.tmwr.org/), by Max Kuhn and Julia Silge
+- [Spatial data science](https://r-spatial.org/book/), by Edzer Pebesma and Roger Bivand
 - [TowardsDataScience](https://towardsdatascience.com/)
+- Consider taking a course from the [MDS program](https://msdatascience.as.miami.edu/academics/curriculum/index.html)
 
 :::
 

@@ -266,17 +266,17 @@ _Thanksgiving recess is Nov 24-29_
 
 Classes end after lecture on Tuesday Dec 1
 
-## Week 17 (Week of Dec 7)
-
-[**Final Exams week Dec 3 - Dec 9**](https://registrar.miami.edu/_assets/pdf/academic-calendar-fall-2026.pdf)
-
-There is no final exam for this class. The "comp" is scheduled for Tuesday December 8th from 8:00-10:30 @ SLAB 120
-
 ---
 
 **FINAL PROJECT:** [_Communicating your work_](docs/final_project.html), due Dec 8 at 10:30 am
 
 ---
+
+## Week 17 (Week of Dec 7)
+
+[**Final Exams week Dec 3 - Dec 9**](https://registrar.miami.edu/_assets/pdf/academic-calendar-fall-2026.pdf)
+
+There is no final exam for this class. The "comp" is scheduled for Tuesday December 8th from 8:00-10:30 @ SLAB 120
 
 
 ## Reading resources
