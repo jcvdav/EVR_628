@@ -35,4 +35,4 @@ You should produce a quarto markdown document that meets the following:
 - [ ] (5%) I can render your document without needing to modify your code.
 - [ ] (5%) Your README file includes a nicely formatted link to your final rendered document (that is, the html or the pdf file generated).
 
-You will submit your git repo URL on canvas. The finalized git repo should have everything from assignments 1-4, plus a `final_report.qmd` and a `final_report.html/pdf` file. An example of a report is [here](../final_report.pdf), and the code to produce it is [here](../final_report.qmd).
+You will submit your git repo URL on canvas. The finalized git repo should have everything from assignments 1-4, plus a `final_report.qmd` and a `final_report.html/pdf` file. An example of a report is [here](../final_report.pdf), and the code to produce it is [here](https://github.com/jcvdav/EVR_628/blob/main/final_report.qmd).
