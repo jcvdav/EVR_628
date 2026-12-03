@@ -3,15 +3,16 @@ title: "2026 Comprehenisve exam for EVR 628"
 date: "12/8/2026"
 lightbox: true
 format:
-  html:
-    toc: true
   pdf:
     documentclass: article
     geometry: margin=1in
     fontsize: 12pt
+  html:
+    toc: true
 echo: false
 message: false
 warning: false
+code-line-numbers: true
 ---
 
 # Preamble
@@ -26,22 +27,47 @@ The first part of the comprehensive exam will test for your general understandin
 
 The second part is a series of hands-on coding tasks.
 
-# Tasks
+\clearpage
 
-## Reverse scratchpad
+# Reverse scratchpad tasks
 
-### Task 1) Build a plot
+## Task 1) Build a plot
 
-The plot below uses the `penguins` data from the `palmerpenguins` package (See `?penguins` if needed). The first 10 rows of the data are shown below to give you an idea of their format and column names.
+The plot below uses the `penguins` data from the `palmerpenguins` package (See `?penguins` if needed). The first 10 rows of the data are shown in @tbl-penguins to give you an idea of their format and column names. Recall the 4 steps required to build a ggplot object. Assume the `tidyverse` is already loaded and that the `penguins` data are already in your environment. By hand, write the R code required to build the plot below (@fig-1).
 
 ```{r}
+#| label: tbl-penguins
+#| tbl-cap: "Sample of the first 10 rows in `penguins`"
 library(tidyverse)
+library(sf)
 
 head(penguins) |> 
-  knitr::kable()
+  head(10) |> 
+  knitr::kable(format = "markdown")
 ```
 
-Recall the 4 steps required to build a ggplot object. By hand, write the R code required to build the plot below (@fig-1).
+
+Add your answer here:
+
+```{markdown}
+#| echo: true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+```
 
 ```{r}
 #| label: fig-1
@@ -54,11 +80,14 @@ ggplot(data = penguins,
        y = "Count")
 ```
 
-### Task 2) Add detail
 
-What one-liner would you need to add to make turn the figure above onto the figure below?
+\clearpage
+## Task 2) Add detail
+
+What one-liner would you add to the code above to turn @fig-1 into @fig-1-facet below? (write only the new line of code needed)
 
 ```{r}
+#| label: fig-1-facet
 ggplot(data = penguins,
        mapping = aes(x = species,
                      fill = sex)) +
@@ -68,17 +97,225 @@ ggplot(data = penguins,
        y = "Count")
 ```
 
-### Task 3) Combine data
+Add your answer here:
 
-You are given a new dataset containing the population size and population trend for each penguin species (@pop_trends), as well as a spatial dataset containing the species and the 
+```{markdown}
+#| echo: true
 
-```{r}
-#| lab: pop_trends
-tibble(species = c("Adelie", "Chinstrap", "Gentoo"),
-       pop_size = c(10000000, 8000000, 774000),
-       pop_trend = c("increasing", "decreasing", "stable"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
 ```
 
+\clearpage
+## Task 3) Combine data
+
+You are given a new dataset called `pop` containing the population size and population trend for each penguin species (@tbl-pop_trends), as well as a spatial dataset called `ranges` containing the distribution limits for each species (@tbl-ranges). Write the code required to combine these two datasets into a single one containing columns for: `species`, `pop_trend`, `geometry` as shown in @tbl-merged.
+
+:::: {.columns}
+
+::: {.column width='50%'}
+```{r}
+#| label: tbl-pop_trends
+#| tbl-cap: "`pop` looks like this"
+pop <- tibble(species = c("Adelie", "Chinstrap", "Gentoo"),
+              pop_size = c(10000000, 8000000, 774000),
+              pop_trend = c("increasing", "decreasing", "stable"))
+
+pop |> 
+  head(10) |> 
+  knitr::kable()
+```
+:::
+
+::: {.column width='50%'}
+```{r}
+#| label: tbl-ranges
+#| tbl-cap: "`ranges` looks like this"
+
+make_pol <- function(x){
+  matrix(x, ncol = 2, byrow = TRUE) |> 
+    list() |> 
+    st_polygon()
+}
+
+a <- c(-180,-60,
+       -180, -50,
+       180, -50,
+       180, -60,
+       -180, -60) |> 
+  make_pol()
+
+c <- c(-180,-65,
+       -180, -55,
+       180, -55,
+       180, -65,
+       -180, -65) |> 
+  make_pol()
+
+g <- c(-180,-70,
+       -180, -60,
+       180, -60,
+       180, -70,
+       -180, -70) |> 
+  make_pol()
+
+pols <- st_sfc(a, c, g)
+
+ranges <- st_as_sf(geometry = pols, tibble(species = c("Adelie", "Chinstrap", "Gentoo")),
+                   crs = 4326)
+
+ranges |> 
+  head(10) |> 
+  knitr::kable()
+```
+:::
+
+::::
 
 
-## Coding
+
+```{r}
+#| label: tbl-merged
+#| tbl-cap: "End result after combining `pop` and `ranges`"
+
+ranges |> 
+  left_join(pop, by = "species") |> 
+  select(species, pop_trend) |> 
+  knitr::kable()
+```
+
+Add your answer here:
+
+```{markdown}
+#| echo: true
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+```
+
+## Task 4) Diagnose and fix
+
+Take another look at @tab-penguins to make sure you remember what the data `penguins` data look like. The code below contains an error, as indicated by the error message. What is wrong, and how would you fix it? Fix the code by writing on top or to the side of my code.
+
+```{r}
+#| echo: true
+#| error: true
+# Where is the error? Write on top / to the side of my code.
+ggplot(data = penguins,
+       mapping = aes(x = flipper_length,
+                     y = bill_len)) +
+  geom_point()
+```
+
+\clearpage
+
+## Task 5) Diagnose and fix (again)
+
+My colleague Alexander and I have been working on a project together. He pushed a new R script to our GitHub repo. Unfortunately his script is not reproducible. **TWO** issues prevent me from running the script as it is. The **entire** script is shown below. What is wrong with it?
+
+```{r}
+#| echo: true
+#| eval: false
+
+data <- read_rds("C://Alexander/Documents/sea_turtles/data/raw/turtle_data.rds")
+
+clean_data <- data |> 
+  filter(species == "C. mydas") |> 
+  group_by(year, location) |> 
+  summarize(mean_length = mean(length),
+            sd_length = sd(length),
+            .groups = "drop")
+
+write_rds(
+  x = clean_data,
+  file = "C://Alexander/Documents/sea_turtles/data/processed/clean_turtle_data.rds")
+```
+
+Add your answer here (no need to write code, this is an open-ended question):
+
+```{markdown}
+#| echo: true
+Issue 1:
+
+
+
+
+
+
+
+  
+
+Issue 2:
+
+  
+
+
+
+
+
+
+ 
+```
+
+\clearpage
+
+
+# Coding tasks
+
+# Task 1) A GitHub repo
+
+Create a new GitHub repository called `EVR_628_comp`. When creating it, add a brief description and a gitignore.
+
+
+## Task 2) The `penguins` data is included with R and can be loaded into your environment using `data("penguins")`. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

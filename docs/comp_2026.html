@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,9 +11,6 @@
 
 <title>2026 Comprehenisve exam for EVR 628</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -25,20 +22,56 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
 <script src="comp_2026_files/libs/clipboard/clipboard.min.js"></script>
 <script src="comp_2026_files/libs/quarto-html/quarto.js" type="module"></script>
 <script src="comp_2026_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="comp_2026_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="comp_2026_files/libs/quarto-html/popper.min.js"></script>
 <script src="comp_2026_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="comp_2026_files/libs/quarto-html/anchor.min.js"></script>
 <link href="comp_2026_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="comp_2026_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="comp_2026_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="comp_2026_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="comp_2026_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="comp_2026_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="comp_2026_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="comp_2026_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="comp_2026_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="comp_2026_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -66,6 +99,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#task-1-build-a-plot" id="toc-task-1-build-a-plot" class="nav-link" data-scroll-target="#task-1-build-a-plot">Task 1) Build a plot</a></li>
   <li><a href="#task-2-add-detail" id="toc-task-2-add-detail" class="nav-link" data-scroll-target="#task-2-add-detail">Task 2) Add detail</a></li>
   <li><a href="#task-3-combine-data" id="toc-task-3-combine-data" class="nav-link" data-scroll-target="#task-3-combine-data">Task 3) Combine data</a></li>
+  <li><a href="#task-4" id="toc-task-4" class="nav-link" data-scroll-target="#task-4">Task 4)</a></li>
   </ul></li>
   <li><a href="#coding" id="toc-coding" class="nav-link" data-scroll-target="#coding">Coding</a></li>
   </ul></li>
@@ -131,10 +165,16 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="reverse-scratchpad">Reverse scratchpad</h2>
 <section id="task-1-build-a-plot" class="level3">
 <h3 class="anchored" data-anchor-id="task-1-build-a-plot">Task 1) Build a plot</h3>
-<p>The plot below uses the <code>penguins</code> data from the <code>palmerpenguins</code> package (See <code>?penguins</code> if needed). The first 10 rows of the data are shown below to give you an idea of their format and column names.</p>
+<p>The plot below uses the <code>penguins</code> data from the <code>palmerpenguins</code> package (See <code>?penguins</code> if needed). The first 10 rows of the data are shown in <a href="#tbl-penguins" class="quarto-xref">Table&nbsp;1</a> to give you an idea of their format and column names.</p>
 <div class="cell">
+<div id="tbl-penguins" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Sample of the first 10 rows in <code>penguins</code>
+</figcaption>
+<div aria-describedby="tbl-penguins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 11%">
 <col style="width: 14%">
@@ -222,7 +262,10 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </div>
 </div>
-<p>Recall the 4 steps required to build a ggplot object. By hand, write the R code required to build the plot below (<a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a>).</p>
+</figure>
+</div>
+</div>
+<p>Recall the 4 steps required to build a ggplot object. Assume the <code>tidyverse</code> is alreayd loaded and <code>penguins</code> data are already in your environment. By hand, write the R code required to build the plot below (<a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-1" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -237,33 +280,205 @@ Figure&nbsp;1: Sample size by species. The horizontal axis shows the common name
 </div>
 </div>
 </div>
+<p>Add your answer here:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1"></a></span>
+<span id="cb1-2"><a href="#cb1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3"></a></span>
+<span id="cb1-4"><a href="#cb1-4"></a></span>
+<span id="cb1-5"><a href="#cb1-5"></a></span>
+<span id="cb1-6"><a href="#cb1-6"></a></span>
+<span id="cb1-7"><a href="#cb1-7"></a></span>
+<span id="cb1-8"><a href="#cb1-8"></a></span>
+<span id="cb1-9"><a href="#cb1-9"></a></span>
+<span id="cb1-10"><a href="#cb1-10"></a></span>
+<span id="cb1-11"><a href="#cb1-11"></a></span>
+<span id="cb1-12"><a href="#cb1-12"></a></span>
+<span id="cb1-13"><a href="#cb1-13"></a></span>
+<span id="cb1-14"><a href="#cb1-14"></a></span>
+<span id="cb1-15"><a href="#cb1-15"></a></span>
+<span id="cb1-16"><a href="#cb1-16"></a>#</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="task-2-add-detail" class="level3">
 <h3 class="anchored" data-anchor-id="task-2-add-detail">Task 2) Add detail</h3>
-<p>What one-liner would you need to add to make turn the figure above onto the figure below?</p>
+<p>What one-liner would you need to add to turn <a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a> above into <a href="#fig-1-facet" class="quarto-xref">Figure&nbsp;2</a> below?</p>
 <div class="cell">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="comp_2026_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="comp_2026_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></a></p>
+<div id="fig-1-facet" class="quarto-float quarto-figure quarto-figure-center anchored" width="672">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-1-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="comp_2026_files/figure-html/fig-1-facet-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: "><img src="comp_2026_files/figure-html/fig-1-facet-1.png" id="fig-1-facet" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-1-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Add your answer here:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1"></a></span>
+<span id="cb2-2"><a href="#cb2-2"></a></span>
+<span id="cb2-3"><a href="#cb2-3"></a></span>
+<span id="cb2-4"><a href="#cb2-4"></a></span>
+<span id="cb2-5"><a href="#cb2-5"></a></span>
+<span id="cb2-6"><a href="#cb2-6"></a></span>
+<span id="cb2-7"><a href="#cb2-7"></a></span>
+<span id="cb2-8"><a href="#cb2-8"></a></span>
+<span id="cb2-9"><a href="#cb2-9"></a></span>
+<span id="cb2-10"><a href="#cb2-10"></a></span>
+<span id="cb2-11"><a href="#cb2-11"></a></span>
+<span id="cb2-12"><a href="#cb2-12"></a></span>
+<span id="cb2-13"><a href="#cb2-13"></a></span>
+<span id="cb2-14"><a href="#cb2-14"></a></span>
+<span id="cb2-15"><a href="#cb2-15"></a></span>
+<span id="cb2-16"><a href="#cb2-16"></a>#</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="task-3-combine-data" class="level3">
 <h3 class="anchored" data-anchor-id="task-3-combine-data">Task 3) Combine data</h3>
-<p>You are given a new dataset containing the population size and population trend for each penguin species (<span class="citation" data-cites="pop_trends">(<a href="#ref-pop_trends" role="doc-biblioref"><strong>pop_trends?</strong></a>)</span>), as well as a spatial dataset containing the species and the</p>
-<div class="cell" data-lab="pop_trends">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 3
-  species   pop_size pop_trend 
-  &lt;chr&gt;        &lt;dbl&gt; &lt;chr&gt;     
-1 Adelie    10000000 increasing
-2 Chinstrap  8000000 decreasing
-3 Gentoo      774000 stable    </code></pre>
+<p>You are given a new dataset called <code>pop</code> containing the population size and population trend for each penguin species (<a href="#tbl-pop_trends" class="quarto-xref">Table&nbsp;2</a>), as well as a spatial dataset called <code>ranges</code> containing the distribution limits for each species (<a href="#tbl-ranges" class="quarto-xref">Table&nbsp;3</a>). Write the code required to combine these two datasets into a single one containing columns for: <code>species</code>, <code>pop_size</code>, <code>pop_trend</code>, <code>geometry</code> as shown in <a href="#tbl-merged" class="quarto-xref">Table&nbsp;4</a></p>
+<div class="cell">
+<div id="tbl-pop_trends" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pop_trends-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: <code>pop</code> looks like this
+</figcaption>
+<div aria-describedby="tbl-pop_trends-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">species</th>
+<th style="text-align: right;">pop_size</th>
+<th style="text-align: left;">pop_trend</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: right;">10000000</td>
+<td style="text-align: left;">increasing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: right;">8000000</td>
+<td style="text-align: left;">decreasing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: right;">774000</td>
+<td style="text-align: left;">stable</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-ranges" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ranges-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: <code>ranges</code> looks like this
+</figcaption>
+<div aria-describedby="tbl-ranges-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">species</th>
+<th style="text-align: left;">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: left;">POLYGON ((-180 -60, -180 -5…</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: left;">POLYGON ((-180 -65, -180 -5…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: left;">POLYGON ((-180 -70, -180 -6…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell" data-tbl_cap="End result after combining `pop` and `ranges`">
+<div id="tbl-merged" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl_cap="End result after combining `pop` and `ranges`">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-merged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4
+</figcaption>
+<div aria-describedby="tbl-merged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">species</th>
+<th style="text-align: right;">pop_size</th>
+<th style="text-align: left;">pop_trend</th>
+<th style="text-align: left;">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: right;">10000000</td>
+<td style="text-align: left;">increasing</td>
+<td style="text-align: left;">POLYGON ((-180 -60, -180 -5…</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: right;">8000000</td>
+<td style="text-align: left;">decreasing</td>
+<td style="text-align: left;">POLYGON ((-180 -65, -180 -5…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: right;">774000</td>
+<td style="text-align: left;">stable</td>
+<td style="text-align: left;">POLYGON ((-180 -70, -180 -6…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Add your answer here:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1"></a></span>
+<span id="cb3-2"><a href="#cb3-2"></a></span>
+<span id="cb3-3"><a href="#cb3-3"></a></span>
+<span id="cb3-4"><a href="#cb3-4"></a></span>
+<span id="cb3-5"><a href="#cb3-5"></a></span>
+<span id="cb3-6"><a href="#cb3-6"></a></span>
+<span id="cb3-7"><a href="#cb3-7"></a></span>
+<span id="cb3-8"><a href="#cb3-8"></a></span>
+<span id="cb3-9"><a href="#cb3-9"></a></span>
+<span id="cb3-10"><a href="#cb3-10"></a></span>
+<span id="cb3-11"><a href="#cb3-11"></a></span>
+<span id="cb3-12"><a href="#cb3-12"></a></span>
+<span id="cb3-13"><a href="#cb3-13"></a></span>
+<span id="cb3-14"><a href="#cb3-14"></a></span>
+<span id="cb3-15"><a href="#cb3-15"></a></span>
+<span id="cb3-16"><a href="#cb3-16"></a>#</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="task-4" class="level3">
+<h3 class="anchored" data-anchor-id="task-4">Task 4)</h3>
 </section>
 </section>
 <section id="coding" class="level2">
