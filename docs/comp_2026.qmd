@@ -1,0 +1,84 @@
+---
+title: "2026 Comprehenisve exam for EVR 628"
+date: "12/8/2026"
+lightbox: true
+format:
+  html:
+    toc: true
+  pdf:
+    documentclass: article
+    geometry: margin=1in
+    fontsize: 12pt
+echo: false
+message: false
+warning: false
+---
+
+# Preamble
+
+## Rules and expectations
+
+Th exam runs from 8:00 to 10:30. You are allowed to use any and all resources shared and covered in class. This includes lecture slides, live coding documents, package cheat sheets, your notes and assignments, and all code documentation accessible via RStudio. For the comprehensive examination, you are **not** allowed to use any form of generative AI. Use of AI will result in an automatic grade of 0 for the comp. You are allowed to use a web browser to interact with the course material or your GitHub, but not to search documentation and code examples.
+
+## Set up
+
+The first part of the comprehensive exam will test for your general understanding of the course materials using a "reverse scratchpad approach". You will not develop any R scripts for this first part. Instead, you will write code by hand, though you are allowed to write code on the side if you want to double-check your approach (hence the reverse scratchpad). The goal is to test for your general understanding of the order in which operations are carried out. It's fine if the code has typos or, if it doesn't quite work when typed into a computer. So long as the **logical structure** is correct, you will get full marks. As shown in class, there is often more than one way to achieve our goal. Trust your instincts.
+
+The second part is a series of hands-on coding tasks.
+
+# Tasks
+
+## Reverse scratchpad
+
+### Task 1) Build a plot
+
+The plot below uses the `penguins` data from the `palmerpenguins` package (See `?penguins` if needed). The first 10 rows of the data are shown below to give you an idea of their format and column names.
+
+```{r}
+library(tidyverse)
+
+head(penguins) |> 
+  knitr::kable()
+```
+
+Recall the 4 steps required to build a ggplot object. By hand, write the R code required to build the plot below (@fig-1).
+
+```{r}
+#| label: fig-1
+#| fig-cap: "Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguions observed for each species. Colors show sex."
+ggplot(data = penguins,
+       mapping = aes(x = species,
+                     fill = sex)) +
+  geom_bar() +
+  labs(x = "Species",
+       y = "Count")
+```
+
+### Task 2) Add detail
+
+What one-liner would you need to add to make turn the figure above onto the figure below?
+
+```{r}
+ggplot(data = penguins,
+       mapping = aes(x = species,
+                     fill = sex)) +
+  geom_bar() +
+  facet_wrap(~island, ncol = 1) +
+  labs(x = "Species",
+       y = "Count")
+```
+
+### Task 3) Combine data
+
+You are given a new dataset containing the population size and population trend for each penguin species (@pop_trends), as well as a spatial dataset containing the species and the 
+
+```{r}
+#| lab: pop_trends
+tibble(species = c("Adelie", "Chinstrap", "Gentoo"),
+       pop_size = c(10000000, 8000000, 774000),
+       pop_trend = c("increasing", "decreasing", "stable"))
+```
+
+
+
+## Coding
