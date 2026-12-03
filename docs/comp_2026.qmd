@@ -285,12 +285,23 @@ Issue 2:
 
 # Coding tasks
 
-# Task 1) A GitHub repo
+## Task 1) A GitHub repo
 
-Create a new GitHub repository called `EVR_628_comp`. When creating it, add a brief description and a gitignore.
+Create a new GitHub repository called `EVR_628_comp`. When creating it, add a brief description and a gitignore. Clone de GitHub repo to start a new R studio project.
 
 
-## Task 2) The `penguins` data is included with R and can be loaded into your environment using `data("penguins")`. 
+## Task 2) Extracting insights from data
+
+The `penguins` data is included with R and can be loaded into your environment using `data("penguins")`.
+
+Commit the script with the message "`Extracting insights from data`"
+
+## Task 3) Visualizing the data
+
+Commit the script with the message "`Visualizing the data`"
+
+
+## Task 4) Reproducibility
 
 
 
