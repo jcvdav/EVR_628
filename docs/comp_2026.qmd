@@ -1,7 +1,6 @@
 ---
-title: "2026 Comprehenisve exam for EVR 628"
+title: "2026 Comprehensive Exam for EVR 628"
 date: "12/8/2026"
-lightbox: true
 format:
   pdf:
     documentclass: article
@@ -13,13 +12,18 @@ echo: false
 message: false
 warning: false
 code-line-numbers: true
+bibliography: ../references.bib
 ---
 
 # Preamble
 
 ## Rules and expectations
 
-Th exam runs from 8:00 to 10:30. You are allowed to use any and all resources shared and covered in class. This includes lecture slides, live coding documents, package cheat sheets, your notes and assignments, and all code documentation accessible via RStudio. For the comprehensive examination, you are **not** allowed to use any form of generative AI. Use of AI will result in an automatic grade of 0 for the comp. You are allowed to use a web browser to interact with the course material or your GitHub, but not to search documentation and code examples.
+The exam runs from 8:00 to 10:30. You are allowed to use any and all resources shared and covered in class. This includes lecture slides, live coding documents, package cheat sheets, your notes and assignments, and all code documentation accessible via RStudio. For the comprehensive examination, you are **not** allowed to use any form of generative AI. Use of AI will result in an automatic grade of 0 for the comp. You are allowed to use a web browser to interact with the course material or your GitHub, but not to search documentation and code examples.
+
+## Grading
+
+Each "Task" is worth 10%. A grade of 70% or more is required to receive a "Pass" grade for this comprehensive exam. There are extra tasks you can do for extra points. I believe you should be able to finish this exam in the time allotted. In the event that nobody finishes it, I will grade the exam based on the maximum number of tasks attained. If instructions are unclear, err on the side of whatever leads to better reproducibility.
 
 ## Set up
 
@@ -33,7 +37,7 @@ The second part is a series of hands-on coding tasks.
 
 ## Task 1) Build a plot
 
-The plot below uses the `penguins` data from the `palmerpenguins` package (See `?penguins` if needed). The first 10 rows of the data are shown in @tbl-penguins to give you an idea of their format and column names. Recall the 4 steps required to build a ggplot object. Assume the `tidyverse` is already loaded and that the `penguins` data are already in your environment. By hand, write the R code required to build the plot below (@fig-1).
+The plot below uses the `penguins` data that ships with R (See `?penguins` if needed). The first 10 rows of the data are shown in @tbl-penguins to give you an idea of their format and column names. Recall the 4 steps required to build a ggplot object. Assume the `tidyverse` is already loaded and that the `penguins` data are already in your environment. By hand, write the R code required to build the plot below (@fig-1).
 
 ```{r}
 #| label: tbl-penguins
@@ -41,7 +45,7 @@ The plot below uses the `penguins` data from the `palmerpenguins` package (See `
 library(tidyverse)
 library(sf)
 
-head(penguins) |> 
+penguins |> 
   head(10) |> 
   knitr::kable(format = "markdown")
 ```
@@ -71,7 +75,7 @@ Add your answer here:
 
 ```{r}
 #| label: fig-1
-#| fig-cap: "Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguions observed for each species. Colors show sex."
+#| fig-cap: "Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguins observed for each species. Colors show sex."
 ggplot(data = penguins,
        mapping = aes(x = species,
                      fill = sex)) +
@@ -88,6 +92,7 @@ What one-liner would you add to the code above to turn @fig-1 into @fig-1-facet 
 
 ```{r}
 #| label: fig-1-facet
+#| fig-cap: "Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguins observed for each species. Colors show sex. Panels show islands."
 ggplot(data = penguins,
        mapping = aes(x = species,
                      fill = sex)) +
@@ -218,7 +223,7 @@ Add your answer here:
 
 ## Task 4) Diagnose and fix
 
-Take another look at @tab-penguins to make sure you remember what the data `penguins` data look like. The code below contains an error, as indicated by the error message. What is wrong, and how would you fix it? Fix the code by writing on top or to the side of my code.
+Take another look at @tbl-penguins to make sure you remember what the `penguins` data look like. The code below contains an error, as indicated by the error message. What is wrong, and how would you fix it? Fix the code by writing on top or to the side of my code.
 
 ```{r}
 #| echo: true
@@ -285,30 +290,87 @@ Issue 2:
 
 # Coding tasks
 
+:::{.callout-important collapse=false appearance='default' icon=true}
+- Deviating from the specified repo, folder, file names or extensions will result in a deduction of 5 percentage points from each task.
+- Each script below should be self-contained and fully reproducible, meaning each should clearly indicate which packages and / or data are being used.
+- Each script should contain enough documentation to allow me to link the code you write with the questions / tasks below.
+:::
+
+
 ## Task 1) A GitHub repo
 
-Create a new GitHub repository called `EVR_628_comp`. When creating it, add a brief description and a gitignore. Clone de GitHub repo to start a new R studio project.
-
+1. Create a new GitHub repository called `EVR_628_comp`. When creating it, add a `README.md` and a `.gitignore` file for R.
+2. Invite me to the GitHub repo as a collaborator using my username: `jcvdav`.
+3. Clone the GitHub repo to start a new RStudio project. The following tasks will be done in this new repo / RStudio project.
+4. Add three folders: `data`, `scripts`, `figures`
+5. Stage and commit the `.Rproj` file to GitHub with the commit message "`Set up new repo`". Do it now, before you move onto the next task.
 
 ## Task 2) Extracting insights from data
 
-The `penguins` data is included with R and can be loaded into your environment using `data("penguins")`.
+The `penguins` data I used above is included with R and can be loaded into your environment using `data("penguins")`. Spend some time familiarizing yourself with the data and its documentation. Pay special attention to missing data. Then, start a new script called `penguin_biometrics.R` and save it to the `scripts` folder. Write pipelines that answer the following questions:
 
-Commit the script with the message "`Extracting insights from data`"
+1. Which species had the most observations?
+2. On average, which species has the longest flippers?
+3. On average, which penguins have the shortest bill?
+4. What is the average weight of a male Adelie penguin?
+5. What is the average bill length of a Gentoo penguin from Biscoe Island?
+
+Save, stage, and commit the script with the commit message "`Extracting insights from data`". Do it now, before you move onto the next task.
 
 ## Task 3) Visualizing the data
 
-Commit the script with the message "`Visualizing the data`"
+Start a new script called `penguin_plots.R` and save it to your `scripts` folder. Write R code to produce the following figures:
+
+1. A scatter plot showing the relationship between bill length and bill depth, with one color for each species. The axis labels should clearly state what the plot shows. Export this figure as `bill_biometrics.png` to your `figures` folder.
+2. A bar chart showing the number of individuals sampled from each island, with one color for each species. The axis labels should clearly state what the plot shows. Export this figure as `sample_sizes.png` to your `figures` folder.
+
+Save, stage, and commit the script and figures with the message "`Visualizing the data`". Do it now, before you move onto the next task.
+
+## Task 4) Reshaping data
+
+Start a new script called `bodymass_table.R` and save it to your `scripts` folder. Build a table that shows penguin species as rows, islands as columns, and contains the average penguin mass for each cell. My example below shows mean bill depth instead of penguin mass.
+
+```{r}
+penguins |> 
+  group_by(species, island) |> 
+  summarize(mean_bill_depth = mean(bill_dep, na.rm = T),
+            .groups = "drop") |> 
+  pivot_wider(names_from = island, values_from = mean_bill_depth)
+```
+
+Save, stage, and commit the script with the message "`Reshaping the data`". Do it now, before you move onto the next task.
 
 
-## Task 4) Reproducibility
+## Task 5) Spatial data
+
+The IUCN provides species distribution ranges for thousands of species, including penguins (@iucn_pygoscelis). A file for this task is available on the course website ^[https://jcvdav.github.io/EVR_628/] under the "`DOWNLOAD COMP FILES HERE`" heading. Download it to your `data` folder.
+
+The data `penguin_ranges.gpkg` contains a total of nine spatial features: The combination of three species (_Pygoscelis adeliae_, _P. papua_, and _P. antarcticus_, under column `sci_name`) and three types of grounds ("Extant (breeding)", "Extant (non-breeding)", and "Extant & Vagrant (non-breeding)" under column `legend`). 
+Start a new script called `penguin_map.R` and save it to your `scripts` folder. In this script, build a map of the Extant (non-breeding) grounds for _P. adeliae_. The map should include the relevant land masses. Export the map as `penguin_map.png` to your `figures` folder.
+
+Save, stage, and commit the script, geopackage, and map with the message "`Built map`". Do it now, before you move onto the next task.
+
+```{r}
+read_sf(here::here("data/raw/penguins/penguin_ranges.gpkg")) |> 
+  select(sci_name, legend) |> 
+  write_sf(here::here("data/raw/penguins/penguin_ranges.gpkg"),
+           delete_layer = T)
+```
 
 
+\clearpage
 
+# Extra tasks
 
+Each of these tasks can be used to make up for any missed tasks above. You can either a) create a new script called `extra_credit.R` and save it to your `scripts` folder, or b) modify your existing scripts accordingly to answer these questions. The answer to each of the following questions should be traceable to a clearly identifiable piece of code.
 
+1. Which island has the heaviest penguin?
+2. How many penguins have missing information for sex?
+3. Look at the documentation for `knitr::kable()`. Build a markdown table from the reshaped data in Task 4 and paste it on your `README.md` file.
+4. Build a box plot showing the distribution of bill depths across islands and species. Call it `boxplot.png` and export it to the `figures` folder.
+5. Modify the map from Task 5 above to use an Antarctic Polar Stereographic projected coordinate reference system (`EPSG:3031`).
 
-
+# References
 
 
 

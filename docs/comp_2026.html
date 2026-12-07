@@ -9,7 +9,7 @@
 <meta name="author" content="Juan Carlos Villaseñor-Derbez (JC)">
 <meta name="dcterms.date" content="2026-12-08">
 
-<title>2026 Comprehenisve exam for EVR 628</title>
+<title>2026 Comprehensive Exam for EVR 628</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -57,7 +57,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="comp_2026_files/libs/clipboard/clipboard.min.js"></script>
@@ -72,9 +92,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="comp_2026_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="comp_2026_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="comp_2026_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="comp_2026_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="comp_2026_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="comp_2026_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 
 
 </head>
@@ -90,19 +107,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#preamble" id="toc-preamble" class="nav-link active" data-scroll-target="#preamble">Preamble</a>
   <ul class="collapse">
   <li><a href="#rules-and-expectations" id="toc-rules-and-expectations" class="nav-link" data-scroll-target="#rules-and-expectations">Rules and expectations</a></li>
+  <li><a href="#grading" id="toc-grading" class="nav-link" data-scroll-target="#grading">Grading</a></li>
   <li><a href="#set-up" id="toc-set-up" class="nav-link" data-scroll-target="#set-up">Set up</a></li>
   </ul></li>
-  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
-  <ul class="collapse">
-  <li><a href="#reverse-scratchpad" id="toc-reverse-scratchpad" class="nav-link" data-scroll-target="#reverse-scratchpad">Reverse scratchpad</a>
+  <li><a href="#reverse-scratchpad-tasks" id="toc-reverse-scratchpad-tasks" class="nav-link" data-scroll-target="#reverse-scratchpad-tasks">Reverse scratchpad tasks</a>
   <ul class="collapse">
   <li><a href="#task-1-build-a-plot" id="toc-task-1-build-a-plot" class="nav-link" data-scroll-target="#task-1-build-a-plot">Task 1) Build a plot</a></li>
   <li><a href="#task-2-add-detail" id="toc-task-2-add-detail" class="nav-link" data-scroll-target="#task-2-add-detail">Task 2) Add detail</a></li>
   <li><a href="#task-3-combine-data" id="toc-task-3-combine-data" class="nav-link" data-scroll-target="#task-3-combine-data">Task 3) Combine data</a></li>
-  <li><a href="#task-4" id="toc-task-4" class="nav-link" data-scroll-target="#task-4">Task 4)</a></li>
+  <li><a href="#task-4-diagnose-and-fix" id="toc-task-4-diagnose-and-fix" class="nav-link" data-scroll-target="#task-4-diagnose-and-fix">Task 4) Diagnose and fix</a></li>
+  <li><a href="#task-5-diagnose-and-fix-again" id="toc-task-5-diagnose-and-fix-again" class="nav-link" data-scroll-target="#task-5-diagnose-and-fix-again">Task 5) Diagnose and fix (again)</a></li>
   </ul></li>
-  <li><a href="#coding" id="toc-coding" class="nav-link" data-scroll-target="#coding">Coding</a></li>
+  <li><a href="#coding-tasks" id="toc-coding-tasks" class="nav-link" data-scroll-target="#coding-tasks">Coding tasks</a>
+  <ul class="collapse">
+  <li><a href="#task-1-a-github-repo" id="toc-task-1-a-github-repo" class="nav-link" data-scroll-target="#task-1-a-github-repo">Task 1) A GitHub repo</a></li>
+  <li><a href="#task-2-extracting-insights-from-data" id="toc-task-2-extracting-insights-from-data" class="nav-link" data-scroll-target="#task-2-extracting-insights-from-data">Task 2) Extracting insights from data</a></li>
+  <li><a href="#task-3-visualizing-the-data" id="toc-task-3-visualizing-the-data" class="nav-link" data-scroll-target="#task-3-visualizing-the-data">Task 3) Visualizing the data</a></li>
+  <li><a href="#task-4-reshaping-data" id="toc-task-4-reshaping-data" class="nav-link" data-scroll-target="#task-4-reshaping-data">Task 4) Reshaping data</a></li>
+  <li><a href="#task-5-spatial-data" id="toc-task-5-spatial-data" class="nav-link" data-scroll-target="#task-5-spatial-data">Task 5) Spatial data</a></li>
   </ul></li>
+  <li><a href="#extra-tasks" id="toc-extra-tasks" class="nav-link" data-scroll-target="#extra-tasks">Extra tasks</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="comp_2026.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </div>
@@ -110,7 +135,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">2026 Comprehenisve exam for EVR 628</h1>
+<h1 class="title">2026 Comprehensive Exam for EVR 628</h1>
 <p class="subtitle lead"><a href="https://jcvdav.github.io/EVR_628/">EVR 628</a>- Intro to Environmental Data Science</p>
 </div>
 
@@ -151,7 +176,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Preamble</h1>
 <section id="rules-and-expectations" class="level2">
 <h2 class="anchored" data-anchor-id="rules-and-expectations">Rules and expectations</h2>
-<p>Th exam runs from 8:00 to 10:30. You are allowed to use any and all resources shared and covered in class. This includes lecture slides, live coding documents, package cheat sheets, your notes and assignments, and all code documentation accessible via RStudio. For the comprehensive examination, you are <strong>not</strong> allowed to use any form of generative AI. Use of AI will result in an automatic grade of 0 for the comp. You are allowed to use a web browser to interact with the course material or your GitHub, but not to search documentation and code examples.</p>
+<p>The exam runs from 8:00 to 10:30. You are allowed to use any and all resources shared and covered in class. This includes lecture slides, live coding documents, package cheat sheets, your notes and assignments, and all code documentation accessible via RStudio. For the comprehensive examination, you are <strong>not</strong> allowed to use any form of generative AI. Use of AI will result in an automatic grade of 0 for the comp. You are allowed to use a web browser to interact with the course material or your GitHub, but not to search documentation and code examples.</p>
+</section>
+<section id="grading" class="level2">
+<h2 class="anchored" data-anchor-id="grading">Grading</h2>
+<p>Each “Task” is worth 10%. A grade of 70% or more is required to receive a “Pass” grade for this comprehensive exam. There are extra tasks you can do for extra points. I believe you should be able to finish this exam in the time allotted. In the event that nobody finishes it, I will grade the exam based on the maximum number of tasks attained. If instructions are unclear, err on the side of whatever leads to better reproducibility.</p>
 </section>
 <section id="set-up" class="level2">
 <h2 class="anchored" data-anchor-id="set-up">Set up</h2>
@@ -159,13 +188,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The second part is a series of hands-on coding tasks.</p>
 </section>
 </section>
-<section id="tasks" class="level1">
-<h1>Tasks</h1>
-<section id="reverse-scratchpad" class="level2">
-<h2 class="anchored" data-anchor-id="reverse-scratchpad">Reverse scratchpad</h2>
-<section id="task-1-build-a-plot" class="level3">
-<h3 class="anchored" data-anchor-id="task-1-build-a-plot">Task 1) Build a plot</h3>
-<p>The plot below uses the <code>penguins</code> data from the <code>palmerpenguins</code> package (See <code>?penguins</code> if needed). The first 10 rows of the data are shown in <a href="#tbl-penguins" class="quarto-xref">Table&nbsp;1</a> to give you an idea of their format and column names.</p>
+<section id="reverse-scratchpad-tasks" class="level1">
+<h1>Reverse scratchpad tasks</h1>
+<section id="task-1-build-a-plot" class="level2">
+<h2 class="anchored" data-anchor-id="task-1-build-a-plot">Task 1) Build a plot</h2>
+<p>The plot below uses the <code>penguins</code> data that ships with R (See <code>?penguins</code> if needed). The first 10 rows of the data are shown in <a href="#tbl-penguins" class="quarto-xref">Table&nbsp;1</a> to give you an idea of their format and column names. Recall the 4 steps required to build a ggplot object. Assume the <code>tidyverse</code> is already loaded and that the <code>penguins</code> data are already in your environment. By hand, write the R code required to build the plot below (<a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a>).</p>
 <div class="cell">
 <div id="tbl-penguins" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -258,26 +285,51 @@ Table&nbsp;1: Sample of the first 10 rows in <code>penguins</code>
 <td style="text-align: left;">male</td>
 <td style="text-align: right;">2007</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: left;">Torgersen</td>
+<td style="text-align: right;">38.9</td>
+<td style="text-align: right;">17.8</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">3625</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: left;">Torgersen</td>
+<td style="text-align: right;">39.2</td>
+<td style="text-align: right;">19.6</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">4675</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: left;">Torgersen</td>
+<td style="text-align: right;">34.1</td>
+<td style="text-align: right;">18.1</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">3475</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">2007</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: left;">Torgersen</td>
+<td style="text-align: right;">42.0</td>
+<td style="text-align: right;">20.2</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">4250</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">2007</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
 </figure>
-</div>
-</div>
-<p>Recall the 4 steps required to build a ggplot object. Assume the <code>tidyverse</code> is alreayd loaded and <code>penguins</code> data are already in your environment. By hand, write the R code required to build the plot below (<a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a>).</p>
-<div class="cell">
-<div class="cell-output-display">
-<div id="fig-1" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="comp_2026_files/figure-html/fig-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguions observed for each species. Colors show sex."><img src="comp_2026_files/figure-html/fig-1-1.png" class="img-fluid figure-img" width="672"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguions observed for each species. Colors show sex.
-</figcaption>
-</figure>
-</div>
 </div>
 </div>
 <p>Add your answer here:</p>
@@ -296,22 +348,35 @@ Figure&nbsp;1: Sample size by species. The horizontal axis shows the common name
 <span id="cb1-12"><a href="#cb1-12"></a></span>
 <span id="cb1-13"><a href="#cb1-13"></a></span>
 <span id="cb1-14"><a href="#cb1-14"></a></span>
-<span id="cb1-15"><a href="#cb1-15"></a></span>
-<span id="cb1-16"><a href="#cb1-16"></a>#</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-15"><a href="#cb1-15"></a> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="task-2-add-detail" class="level3">
-<h3 class="anchored" data-anchor-id="task-2-add-detail">Task 2) Add detail</h3>
-<p>What one-liner would you need to add to turn <a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a> above into <a href="#fig-1-facet" class="quarto-xref">Figure&nbsp;2</a> below?</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-1-facet" class="quarto-float quarto-figure quarto-figure-center anchored" width="672">
+<div id="fig-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="comp_2026_files/figure-html/fig-1-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguins observed for each species. Colors show sex.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="task-2-add-detail" class="level2">
+<h2 class="anchored" data-anchor-id="task-2-add-detail">Task 2) Add detail</h2>
+<p>What one-liner would you add to the code above to turn <a href="#fig-1" class="quarto-xref">Figure&nbsp;1</a> into <a href="#fig-1-facet" class="quarto-xref">Figure&nbsp;2</a> below? (write only the new line of code needed)</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-1-facet" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-1-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="comp_2026_files/figure-html/fig-1-facet-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: "><img src="comp_2026_files/figure-html/fig-1-facet-1.png" id="fig-1-facet" class="img-fluid figure-img" width="672"></a>
+<img src="comp_2026_files/figure-html/fig-1-facet-1.png" class="img-fluid figure-img" width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-1-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Sample size by species. The horizontal axis shows the common name of each penguin species. The vertical axis shows the number of penguins observed for each species. Colors show sex. Panels show islands.
 </figcaption>
 </figure>
 </div>
@@ -333,13 +398,14 @@ Figure&nbsp;2
 <span id="cb2-12"><a href="#cb2-12"></a></span>
 <span id="cb2-13"><a href="#cb2-13"></a></span>
 <span id="cb2-14"><a href="#cb2-14"></a></span>
-<span id="cb2-15"><a href="#cb2-15"></a></span>
-<span id="cb2-16"><a href="#cb2-16"></a>#</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-15"><a href="#cb2-15"></a> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="task-3-combine-data" class="level3">
-<h3 class="anchored" data-anchor-id="task-3-combine-data">Task 3) Combine data</h3>
-<p>You are given a new dataset called <code>pop</code> containing the population size and population trend for each penguin species (<a href="#tbl-pop_trends" class="quarto-xref">Table&nbsp;2</a>), as well as a spatial dataset called <code>ranges</code> containing the distribution limits for each species (<a href="#tbl-ranges" class="quarto-xref">Table&nbsp;3</a>). Write the code required to combine these two datasets into a single one containing columns for: <code>species</code>, <code>pop_size</code>, <code>pop_trend</code>, <code>geometry</code> as shown in <a href="#tbl-merged" class="quarto-xref">Table&nbsp;4</a></p>
+<section id="task-3-combine-data" class="level2">
+<h2 class="anchored" data-anchor-id="task-3-combine-data">Task 3) Combine data</h2>
+<p>You are given a new dataset called <code>pop</code> containing the population size and population trend for each penguin species (<a href="#tbl-pop_trends" class="quarto-xref">Table&nbsp;2</a>), as well as a spatial dataset called <code>ranges</code> containing the distribution limits for each species (<a href="#tbl-ranges" class="quarto-xref">Table&nbsp;3</a>). Write the code required to combine these two datasets into a single one containing columns for: <code>species</code>, <code>pop_trend</code>, <code>geometry</code> as shown in <a href="#tbl-merged" class="quarto-xref">Table&nbsp;4</a>.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
 <div class="cell">
 <div id="tbl-pop_trends" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -379,6 +445,7 @@ Table&nbsp;2: <code>pop</code> looks like this
 </figure>
 </div>
 </div>
+</div><div class="column" style="width:50%;">
 <div class="cell">
 <div id="tbl-ranges" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -414,19 +481,20 @@ Table&nbsp;3: <code>ranges</code> looks like this
 </figure>
 </div>
 </div>
-<div class="cell" data-tbl_cap="End result after combining `pop` and `ranges`">
-<div id="tbl-merged" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl_cap="End result after combining `pop` and `ranges`">
+</div>
+</div>
+<div class="cell">
+<div id="tbl-merged" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-merged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-merged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: End result after combining <code>pop</code> and <code>ranges</code>
 </figcaption>
 <div aria-describedby="tbl-merged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="do-not-create-environment caption-top table table-sm table-striped small">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">species</th>
-<th style="text-align: right;">pop_size</th>
 <th style="text-align: left;">pop_trend</th>
 <th style="text-align: left;">geometry</th>
 </tr>
@@ -434,19 +502,16 @@ Table&nbsp;4
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Adelie</td>
-<td style="text-align: right;">10000000</td>
 <td style="text-align: left;">increasing</td>
 <td style="text-align: left;">POLYGON ((-180 -60, -180 -5…</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Chinstrap</td>
-<td style="text-align: right;">8000000</td>
 <td style="text-align: left;">decreasing</td>
 <td style="text-align: left;">POLYGON ((-180 -65, -180 -5…</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Gentoo</td>
-<td style="text-align: right;">774000</td>
 <td style="text-align: left;">stable</td>
 <td style="text-align: left;">POLYGON ((-180 -70, -180 -6…</td>
 </tr>
@@ -470,23 +535,171 @@ Table&nbsp;4
 <span id="cb3-9"><a href="#cb3-9"></a></span>
 <span id="cb3-10"><a href="#cb3-10"></a></span>
 <span id="cb3-11"><a href="#cb3-11"></a></span>
-<span id="cb3-12"><a href="#cb3-12"></a></span>
-<span id="cb3-13"><a href="#cb3-13"></a></span>
-<span id="cb3-14"><a href="#cb3-14"></a></span>
-<span id="cb3-15"><a href="#cb3-15"></a></span>
-<span id="cb3-16"><a href="#cb3-16"></a>#</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-12"><a href="#cb3-12"></a> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="task-4" class="level3">
-<h3 class="anchored" data-anchor-id="task-4">Task 4)</h3>
+<section id="task-4-diagnose-and-fix" class="level2">
+<h2 class="anchored" data-anchor-id="task-4-diagnose-and-fix">Task 4) Diagnose and fix</h2>
+<p>Take another look at <a href="#tbl-penguins" class="quarto-xref">Table&nbsp;1</a> to make sure you remember what the <code>penguins</code> data look like. The code below contains an error, as indicated by the error message. What is wrong, and how would you fix it? Fix the code by writing on top or to the side of my code.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="co"># Where is the error? Write on top / to the side of my code.</span></span>
+<span id="cb4-2"><a href="#cb4-2"></a><span class="fu">ggplot</span>(<span class="at">data =</span> penguins,</span>
+<span id="cb4-3"><a href="#cb4-3"></a>       <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> flipper_length,</span>
+<span id="cb4-4"><a href="#cb4-4"></a>                     <span class="at">y =</span> bill_len)) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `geom_point()`:
+! Problem while computing aesthetics.
+ℹ Error occurred in the 1st layer.
+Caused by error:
+! object 'flipper_length' not found</code></pre>
+</div>
+</div>
+</section>
+<section id="task-5-diagnose-and-fix-again" class="level2">
+<h2 class="anchored" data-anchor-id="task-5-diagnose-and-fix-again">Task 5) Diagnose and fix (again)</h2>
+<p>My colleague Alexander and I have been working on a project together. He pushed a new R script to our GitHub repo. Unfortunately his script is not reproducible. <strong>TWO</strong> issues prevent me from running the script as it is. The <strong>entire</strong> script is shown below. What is wrong with it?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_rds</span>(<span class="st">"C://Alexander/Documents/sea_turtles/data/raw/turtle_data.rds"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2"></a></span>
+<span id="cb6-3"><a href="#cb6-3"></a>clean_data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span> </span>
+<span id="cb6-4"><a href="#cb6-4"></a>  <span class="fu">filter</span>(species <span class="sc">==</span> <span class="st">"C. mydas"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb6-5"><a href="#cb6-5"></a>  <span class="fu">group_by</span>(year, location) <span class="sc">|&gt;</span> </span>
+<span id="cb6-6"><a href="#cb6-6"></a>  <span class="fu">summarize</span>(<span class="at">mean_length =</span> <span class="fu">mean</span>(length),</span>
+<span id="cb6-7"><a href="#cb6-7"></a>            <span class="at">sd_length =</span> <span class="fu">sd</span>(length),</span>
+<span id="cb6-8"><a href="#cb6-8"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb6-9"><a href="#cb6-9"></a></span>
+<span id="cb6-10"><a href="#cb6-10"></a><span class="fu">write_rds</span>(</span>
+<span id="cb6-11"><a href="#cb6-11"></a>  <span class="at">x =</span> clean_data,</span>
+<span id="cb6-12"><a href="#cb6-12"></a>  <span class="at">file =</span> <span class="st">"C://Alexander/Documents/sea_turtles/data/processed/clean_turtle_data.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Add your answer here (no need to write code, this is an open-ended question):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1"></a><span class="an">Issue 1:</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a></span>
+<span id="cb7-3"><a href="#cb7-3"></a></span>
+<span id="cb7-4"><a href="#cb7-4"></a></span>
+<span id="cb7-5"><a href="#cb7-5"></a></span>
+<span id="cb7-6"><a href="#cb7-6"></a></span>
+<span id="cb7-7"><a href="#cb7-7"></a></span>
+<span id="cb7-8"><a href="#cb7-8"></a></span>
+<span id="cb7-9"><a href="#cb7-9"></a>  </span>
+<span id="cb7-10"><a href="#cb7-10"></a></span>
+<span id="cb7-11"><a href="#cb7-11"></a>Issue 2:</span>
+<span id="cb7-12"><a href="#cb7-12"></a></span>
+<span id="cb7-13"><a href="#cb7-13"></a>  </span>
+<span id="cb7-14"><a href="#cb7-14"></a></span>
+<span id="cb7-15"><a href="#cb7-15"></a></span>
+<span id="cb7-16"><a href="#cb7-16"></a></span>
+<span id="cb7-17"><a href="#cb7-17"></a></span>
+<span id="cb7-18"><a href="#cb7-18"></a></span>
+<span id="cb7-19"><a href="#cb7-19"></a></span>
+<span id="cb7-20"><a href="#cb7-20"></a> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 </section>
-<section id="coding" class="level2">
-<h2 class="anchored" data-anchor-id="coding">Coding</h2>
+<section id="coding-tasks" class="level1">
+<h1>Coding tasks</h1>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Deviating from the specified repo, folder, file names or extensions will result in a deduction of 5 percentage points from each task.</li>
+<li>Each script below should be self-contained and fully reproducible, meaning each should clearly indicate which packages and / or data are being used.</li>
+<li>Each script should contain enough documentation to allow me to link the code you write with the questions / tasks below.</li>
+</ul>
+</div>
+</div>
+</div>
+<section id="task-1-a-github-repo" class="level2">
+<h2 class="anchored" data-anchor-id="task-1-a-github-repo">Task 1) A GitHub repo</h2>
+<ol type="1">
+<li>Create a new GitHub repository called <code>EVR_628_comp</code>. When creating it, add a <code>README.md</code> and a <code>.gitignore</code> file for R.</li>
+<li>Invite me to the GitHub repo as a collaborator using my username: <code>jcvdav</code>.</li>
+<li>Clone the GitHub repo to start a new RStudio project. The following tasks will be done in this new repo / RStudio project.</li>
+<li>Add three folders: <code>data</code>, <code>scripts</code>, <code>figures</code></li>
+<li>Stage and commit the <code>.Rproj</code> file to GitHub with the commit message “<code>Set up new repo</code>”. Do it now, before you move onto the next task.</li>
+</ol>
 </section>
+<section id="task-2-extracting-insights-from-data" class="level2">
+<h2 class="anchored" data-anchor-id="task-2-extracting-insights-from-data">Task 2) Extracting insights from data</h2>
+<p>The <code>penguins</code> data I used above is included with R and can be loaded into your environment using <code>data("penguins")</code>. Spend some time familiarizing yourself with the data and its documentation. Pay special attention to missing data. Then, start a new script called <code>penguin_biometrics.R</code> and save it to the <code>scripts</code> folder. Write pipelines that answer the following questions:</p>
+<ol type="1">
+<li>Which species had the most observations?</li>
+<li>On average, which species has the longest flippers?</li>
+<li>On average, which penguins have the shortest bill?</li>
+<li>What is the average weight of a male Adelie penguin?</li>
+<li>What is the average bill length of a Gentoo penguin from Biscoe Island?</li>
+</ol>
+<p>Save, stage, and commit the script with the commit message “<code>Extracting insights from data</code>”. Do it now, before you move onto the next task.</p>
+</section>
+<section id="task-3-visualizing-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="task-3-visualizing-the-data">Task 3) Visualizing the data</h2>
+<p>Start a new script called <code>penguin_plots.R</code> and save it to your <code>scripts</code> folder. Write R code to produce the following figures:</p>
+<ol type="1">
+<li>A scatter plot showing the relationship between bill length and bill depth, with one color for each species. The axis labels should clearly state what the plot shows. Export this figure as <code>bill_biometrics.png</code> to your <code>figures</code> folder.</li>
+<li>A bar chart showing the number of individuals sampled from each island, with one color for each species. The axis labels should clearly state what the plot shows. Export this figure as <code>sample_sizes.png</code> to your <code>figures</code> folder.</li>
+</ol>
+<p>Save, stage, and commit the script and figures with the message “<code>Visualizing the data</code>”. Do it now, before you move onto the next task.</p>
+</section>
+<section id="task-4-reshaping-data" class="level2">
+<h2 class="anchored" data-anchor-id="task-4-reshaping-data">Task 4) Reshaping data</h2>
+<p>Start a new script called <code>bodymass_table.R</code> and save it to your <code>scripts</code> folder. Build a table that shows penguin species as rows, islands as columns, and contains the average penguin mass for each cell. My example below shows mean bill depth instead of penguin mass.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  species   Biscoe Dream Torgersen
+  &lt;fct&gt;      &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
+1 Adelie      18.4  18.3      18.4
+2 Chinstrap   NA    18.4      NA  
+3 Gentoo      15.0  NA        NA  </code></pre>
+</div>
+</div>
+<p>Save, stage, and commit the script with the message “<code>Reshaping the data</code>”. Do it now, before you move onto the next task.</p>
+</section>
+<section id="task-5-spatial-data" class="level2">
+<h2 class="anchored" data-anchor-id="task-5-spatial-data">Task 5) Spatial data</h2>
+<p>The IUCN provides species distribution ranges for thousands of species, including penguins (<span class="citation" data-cites="iucn_pygoscelis">BirdLife International (<a href="#ref-iucn_pygoscelis" role="doc-biblioref">2020</a>)</span>). A file for this task is available on the course website <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> under the “<code>DOWNLOAD COMP FILES HERE</code>” heading. Download it to your <code>data</code> folder.</p>
+<p>The data <code>penguin_ranges.gpkg</code> contains a total of nine spatial features: The combination of three species (<em>Pygoscelis adeliae</em>, <em>P. papua</em>, and <em>P. antarcticus</em>, under column <code>sci_name</code>) and three types of grounds (“Extant (breeding)”, “Extant (non-breeding)”, and “Extant &amp; Vagrant (non-breeding)” under column <code>legend</code>). Start a new script called <code>penguin_map.R</code> and save it to your <code>scripts</code> folder. In this script, build a map of the Extant (non-breeding) grounds for <em>P. adeliae</em>. The map should include the relevant land masses. Export the map as <code>penguin_map.png</code> to your <code>figures</code> folder.</p>
+<p>Save, stage, and commit the script, geopackage, and map with the message “<code>Built map</code>”. Do it now, before you move onto the next task.</p>
+</section>
+</section>
+<section id="extra-tasks" class="level1">
+<h1>Extra tasks</h1>
+<p>Each of these tasks can be used to make up for any missed tasks above. You can either a) create a new script called <code>extra_credit.R</code> and save it to your <code>scripts</code> folder, or b) modify your existing scripts accordingly to answer these questions. The answer to each of the following questions should be traceable to a clearly identifiable piece of code.</p>
+<ol type="1">
+<li>Which island has the heaviest penguin?</li>
+<li>How many penguins have missing information for sex?</li>
+<li>Look at the documentation for <code>knitr::kable()</code>. Build a markdown table from the reshaped data in Task 4 and paste it on your <code>README.md</code> file.</li>
+<li>Build a box plot showing the distribution of bill depths across islands and species. Call it <code>boxplot.png</code> and export it to the <code>figures</code> folder.</li>
+<li>Modify the map from Task 5 above to use an Antarctic Polar Stereographic projected coordinate reference system (<code>EPSG:3031</code>).</li>
+</ol>
+</section>
+<section id="references" class="level1 unnumbered">
+
+
 </section>
 
-</main>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-iucn_pygoscelis" class="csl-entry" role="listitem">
+BirdLife International. 2020. <span>“<em>Pygoscelis Adeliae</em>, <em>Pygoscelis Papua</em> and <em>Pygoscelis Antarcticus</em>.”</span> The IUCN Red List of Threatened Species. Version 2026-2. <a href="https://www.iucnredlist.org">https://www.iucnredlist.org</a>.
+</div>
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>https://jcvdav.github.io/EVR_628/<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -889,38 +1102,6 @@ Table&nbsp;4
   });
   </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 
