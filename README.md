@@ -37,6 +37,10 @@ By the end of the course, students will be comfortable working in R.
 - **Others**
   - [I accidentally committed a file > 100 MB to git](docs/git_large_file.html)
 
+# DOWNLOAD COMP FILES HERE
+
+- [`penguin_ranges.gpkg`](data/raw/penguins/penguin_ranges.gpkg)
+
 # Course schedule
 
 Students must complete any assigned readings and software tests before class. Note that content, and timing of the content, is subject to change. Any changes will be clearly communicated via Canvas. The latest official academic calendar is [here](https://registrar.miami.edu/_assets/pdf/academic-calendar-fall-2026.pdf)  (* Week contains holiday).
